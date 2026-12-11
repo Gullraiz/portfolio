@@ -211,6 +211,24 @@
       if (btnTextSpan) btnTextSpan.textContent = 'Sending...';
       if (formFeedback) formFeedback.textContent = 'Delivering your inquiry...';
 
+      const sendClientBackup = async () => {
+        const res = await fetch('https://formsubmit.co/ajax/contact@gullraiz.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            company,
+            message,
+            _subject: `[gullraiz.com Inquiry] ${name} - ${company}`,
+            _replyto: email
+          })
+        });
+        if (!res.ok) throw new Error('Backup failed');
+        const json = await res.json().catch(() => ({}));
+        if (json.success === false || json.success === 'false') throw new Error('Backup rejected');
+      };
+
       try {
         const res = await fetch('/api/contact', {
           method: 'POST',
@@ -224,16 +242,28 @@
           }
           contactForm.reset();
         } else {
+          // Client-side Backup 3: FormSubmit direct AJAX -> contact@gullraiz.com
+          await sendClientBackup();
           if (formFeedback) {
-            formFeedback.textContent = data.error || 'Could not send directly. Opening email app...';
+            formFeedback.textContent = 'Inquiry sent via backup relay to contact@gullraiz.com!';
+          }
+          contactForm.reset();
+        }
+      } catch (_) {
+        try {
+          await sendClientBackup();
+          if (formFeedback) {
+            formFeedback.textContent = 'Inquiry sent via backup relay to contact@gullraiz.com!';
+          }
+          contactForm.reset();
+        } catch (_2) {
+          // Final Backup 4: Pre-filled mailto + WhatsApp prompt
+          if (formFeedback) {
+            formFeedback.textContent = 'Opening your email app (or click Contact Me for WhatsApp)...';
           }
           const subject = encodeURIComponent(`[Portfolio Inquiry] ${name} — ${company}`);
           const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nCompany: ${company}\n\n${message}`);
           window.location.href = `mailto:contact@gullraiz.com?subject=${subject}&body=${body}`;
-        }
-      } catch (_) {
-        if (formFeedback) {
-          formFeedback.textContent = 'Connection error. Please email contact@gullraiz.com or message on WhatsApp.';
         }
       } finally {
         if (submitBtn) submitBtn.disabled = false;

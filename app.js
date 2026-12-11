@@ -196,7 +196,9 @@
       const name = (formData.get('name') || '').toString().trim();
       const email = (formData.get('email') || '').toString().trim();
       const company = (formData.get('company') || '').toString().trim();
-      const message = (formData.get('message') || '').toString().trim();
+      const rawMessage = (formData.get('message') || '').toString().trim();
+      const sourcePage = (formData.get('source_page') || window.location.href).toString().trim();
+      const message = `Source Page: ${sourcePage}\n\n${rawMessage}`;
 
       if (!name || !email || !company) {
         if (formFeedback) formFeedback.textContent = 'Please fill in Name, Work Email, and Company.';

@@ -2041,6 +2041,41 @@ footer {
 .footer-links a { color: var(--text-muted); min-height: 32px; display: inline-flex; align-items: center; transition: color 0.2s ease; }
 .footer-links a:hover { color: var(--gold-bright); }
 
+.footer-services-row {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+.footer-services-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-right: 6px;
+}
+
+.footer-services-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.footer-services-links a {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.footer-services-links a:hover {
+  color: var(--gold-bright);
+}
+
 .glensites-credit { color: var(--text-muted); }
 .glensites-credit .heart {
   display: inline-block;

@@ -7,26 +7,32 @@
   <meta name="description" content="Remote Sign Graphic Designer with 6+ years of U.S. sign industry experience and 1,000+ signs designed: channel letters, monument & pylon signs, Day/Night mockups, municipal permit drawings, and LED/fabrication files." />
   <meta name="keywords" content="Sign Graphic Designer, US Sign Permit Drawings, Channel Letter Designer, Monument Sign Designer, Pylon Sign Mockups, LED Layout Drawings, CorelDRAW Sign Designer, Remote Sign Designer US" />
   <meta name="author" content="Gullraiz Khan" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#0d0f12" />
+  <link rel="canonical" href="https://gullraiz.com/" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gullraiz.com/" />
   <meta property="og:title" content="Gullraiz Khan | Sign & Brand Graphic Designer" />
   <meta property="og:description" content="6+ years designing 1,000+ U.S. signs &mdash; Day/Night mockups, municipal permit drawings, LED layouts, and CNC-ready fabrication files." />
-  <meta property="og:image" content="assets/og-cover.jpg" />
+  <meta property="og:image" content="https://gullraiz.com/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Gullraiz Khan | Sign & Brand Graphic Designer" />
   <meta name="twitter:description" content="Designing Signs & Brands That Command Attention. Available for U.S. remote sign design roles & projects." />
-  <meta name="twitter:image" content="assets/og-cover.jpg" />
+  <meta name="twitter:image" content="https://gullraiz.com/assets/og-cover.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preload" as="image" href="assets/gullraiz-portrait.webp" type="image/webp" fetchpriority="high" />
 
-  <!-- Fonts matching approved hero & mood board -->
+  <!-- Non-Blocking Google Fonts (PageSpeed 100/100) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
 
-  <link rel="stylesheet" href="styles.css?v=20261211-2" />
+  <link rel="stylesheet" href="styles.css?v=20261211-3" />
 
   <!-- Structured Data for U.S. Signage Industry SEO -->
   <script type="application/ld+json">
@@ -580,7 +586,12 @@
             <span class="mono-tag gold-tag">&#9889; ZERO HANDOFF FRICTION</span>
           </div>
 
-          <div class="circuit-diagram">
+          <button type="button" class="mobile-fold-toggle" data-fold-target="circuitDiagram" aria-expanded="false">
+            <span>View 4-Stage Workflow Pipeline</span>
+            <span class="fold-plus" aria-hidden="true">+</span>
+          </button>
+
+          <div class="circuit-diagram mobile-fold-body" id="circuitDiagram">
             <!-- Animated SVG Golden Power Wires Behind Nodes -->
             <svg class="circuit-svg" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
               <defs>
@@ -701,6 +712,12 @@
               <span class="pulse-tag"><i></i> PRODUCTION CALIBRATED</span>
             </div>
 
+            <button type="button" class="mobile-fold-toggle" data-fold-target="telemetryChartBody" aria-expanded="false">
+              <span>View Software Stack &amp; Sign Mix</span>
+              <span class="fold-plus" aria-hidden="true">+</span>
+            </button>
+
+            <div class="mobile-fold-body" id="telemetryChartBody">
             <!-- 3 Radial SVG Gauges with Slot-Machine Percentages -->
             <div class="radial-gauges-row">
               <div class="radial-gauge">
@@ -766,6 +783,7 @@
                 <div class="bar-track"><div class="bar-fill" style="--w: 64%"></div></div>
               </div>
             </div>
+            </div>
           </article>
         </div>
 
@@ -776,7 +794,12 @@
             <h3 class="sub-title">Engineered to <em class="neon-gold-serif">Close &amp; Fabricate</em></h3>
           </div>
 
-          <div class="arsenal-grid">
+          <button type="button" class="mobile-fold-toggle mobile-fold-standalone" data-fold-target="capabilitiesGrid" aria-expanded="false">
+            <span>View 3 Core Capabilities (Day/Night &middot; Permits &middot; CNC)</span>
+            <span class="fold-plus" aria-hidden="true">+</span>
+          </button>
+
+          <div class="arsenal-grid mobile-fold-body" id="capabilitiesGrid">
             <!-- Card 01: Visual Day/Night Schematic -->
             <div class="arsenal-card lux-card float-slow-1 reveal" data-tilt data-cursor="RENDERS">
               <span class="lux-rim" aria-hidden="true"></span>
@@ -1240,6 +1263,6 @@
   </div>
 
   <script src="assets/three.min.js" defer></script>
-  <script src="app.js?v=20261211-2" defer></script>
+  <script src="app.js?v=20261211-3" defer></script>
 </body>
 </html>

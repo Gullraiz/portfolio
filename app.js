@@ -568,10 +568,18 @@
     }
   }
 
+  const scheduleThreeInit = () => {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(initGlobalThreeScene, { timeout: 600 });
+    } else {
+      setTimeout(initGlobalThreeScene, 120);
+    }
+  };
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initGlobalThreeScene);
+    document.addEventListener('DOMContentLoaded', scheduleThreeInit);
   } else {
-    initGlobalThreeScene();
+    scheduleThreeInit();
   }
 
   /* ==========================================================================
@@ -1126,4 +1134,18 @@
       }
     });
   }
+
+  /* ==========================================================================
+     13. MOBILE-ONLY COLLAPSIBLE ACCORDION TOGGLES
+     ========================================================================== */
+  document.querySelectorAll('[data-fold-target]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-fold-target');
+      const target = targetId ? document.getElementById(targetId) : null;
+      if (!target) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      target.classList.toggle('is-expanded', !expanded);
+    });
+  });
 })();

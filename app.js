@@ -190,7 +190,7 @@
   const contactForm = document.getElementById('contactForm');
   const formFeedback = document.getElementById('formFeedback');
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const formData = new FormData(contactForm);
       const name = (formData.get('name') || '').toString().trim();
@@ -198,14 +198,47 @@
       const company = (formData.get('company') || '').toString().trim();
       const message = (formData.get('message') || '').toString().trim();
 
-      const subject = encodeURIComponent(`[Portfolio Inquiry] ${name}${company ? ' — ' + company : ''}`);
-      const body = encodeURIComponent(
-        `Hi Gullraiz,\n\nName: ${name}\nEmail: ${email}\nSign Shop / Company: ${company || 'N/A'}\n\nDetails:\n${message}\n`
-      );
-      if (formFeedback) {
-        formFeedback.textContent = 'Opening your email client with your inquiry pre-filled...';
+      if (!name || !email || !company) {
+        if (formFeedback) formFeedback.textContent = 'Please fill in Name, Work Email, and Company.';
+        return;
       }
-      window.location.href = `mailto:contact@gullraiz.com?subject=${subject}&body=${body}`;
+
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const btnTextSpan = submitBtn ? submitBtn.querySelector('span') : null;
+      const origLabel = btnTextSpan ? btnTextSpan.textContent : 'Send Inquiry →';
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (btnTextSpan) btnTextSpan.textContent = 'Sending...';
+      if (formFeedback) formFeedback.textContent = 'Delivering your inquiry...';
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, company, message })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          if (formFeedback) {
+            formFeedback.textContent = 'Inquiry sent! Delivered to contact@gullraiz.com.';
+          }
+          contactForm.reset();
+        } else {
+          if (formFeedback) {
+            formFeedback.textContent = data.error || 'Could not send directly. Opening email app...';
+          }
+          const subject = encodeURIComponent(`[Portfolio Inquiry] ${name} — ${company}`);
+          const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nCompany: ${company}\n\n${message}`);
+          window.location.href = `mailto:contact@gullraiz.com?subject=${subject}&body=${body}`;
+        }
+      } catch (_) {
+        if (formFeedback) {
+          formFeedback.textContent = 'Connection error. Please email contact@gullraiz.com or message on WhatsApp.';
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnTextSpan) btnTextSpan.textContent = origLabel;
+      }
     });
   }
 

@@ -3089,13 +3089,56 @@ footer {
     font-size: 0.95rem;
   }
 
-  .hero-section { min-height: auto; }
-  .hero-grid { grid-template-columns: 1fr; gap: 16px; padding-top: 28px; }
-  .hero-content { order: 1; padding: 12px 0 18px; }
-  .hero-portrait-stage { order: 2; padding-top: 0; }
-  .hero-portrait-img { max-height: 400px; }
-  .portrait-halo { width: 320px; height: 340px; }
-  .hero-title { font-size: clamp(2.35rem, 10.2vw, 3.3rem); margin-bottom: 26px; }
+  .hero-section { min-height: auto; overflow: hidden; }
+  .hero-grid {
+    display: block;
+    position: relative;
+    padding: 24px 20px 34px;
+    min-height: 410px;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 4;
+    padding: 4px 0 10px;
+  }
+  .hero-title {
+    font-size: clamp(2.05rem, 8.6vw, 2.85rem);
+    line-height: 1.07;
+    margin-bottom: 22px;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 56%;
+  }
+  .hero-actions .btn-hero-glow {
+    padding: 0;
+  }
+  .hero-actions .btn-hero-inner {
+    padding: 13px 20px;
+    font-size: 0.88rem;
+  }
+  .availability-pill {
+    font-size: 0.76rem;
+    gap: 7px;
+  }
+  .hero-portrait-stage {
+    position: absolute;
+    right: 6px;
+    bottom: 0;
+    width: 44%;
+    max-width: 192px;
+    z-index: 2;
+    padding-top: 0;
+    pointer-events: none;
+  }
+  .hero-portrait-img {
+    max-height: 295px;
+    transform: scaleX(-1);
+  }
+  .portrait-halo { width: 210px; height: 230px; }
+  .portrait-halo-core { width: 160px; height: 180px; }
 
   .work-section { padding: 68px 0 42px; }
   .work-grid { grid-template-columns: 1fr; }

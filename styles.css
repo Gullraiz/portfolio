@@ -525,19 +525,16 @@ footer {
   animation-play-state: paused;
 }
 
-.nav-link:hover,
-.nav-link.is-active {
+.nav-link:hover {
   color: var(--text-white);
   background: rgba(232, 168, 73, 0.09);
 }
 
-.nav-link:hover .nav-link-rim,
-.nav-link.is-active .nav-link-rim {
+.nav-link:hover .nav-link-rim {
   opacity: 1;
 }
 
-.nav-link:hover .nav-link-rim::before,
-.nav-link.is-active .nav-link-rim::before {
+.nav-link:hover .nav-link-rim::before {
   animation-play-state: running;
 }
 

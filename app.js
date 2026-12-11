@@ -290,29 +290,6 @@
   updateClocks();
   setInterval(updateClocks, 30000);
 
-  /* Active Navbar Capsule Scroll-Spy */
-  const navLinks = document.querySelectorAll('[data-nav-link]');
-  const trackedSections = ['about', 'capabilities', 'experience', 'contact']
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
-
-  if ('IntersectionObserver' in window && navLinks.length && trackedSections.length) {
-    const spyObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const activeHash = `#${entry.target.id}`;
-            navLinks.forEach((link) => {
-              link.classList.toggle('is-active', link.getAttribute('href') === activeHash);
-            });
-          }
-        });
-      },
-      { rootMargin: '-30% 0px -55% 0px', threshold: 0 }
-    );
-    trackedSections.forEach((sec) => spyObserver.observe(sec));
-  }
-
   /* --------------------------------------------------------------------------
      7. FULL-WEBSITE FIXED THREE.JS GOLDEN AURA WAVES & SPARSE EMBERS
      -------------------------------------------------------------------------- */

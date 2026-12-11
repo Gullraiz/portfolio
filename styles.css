@@ -825,6 +825,8 @@ footer {
   100% { transform: translate3d(0px, 0px, 0); }
 }
 
+.hero-portfolio-mobile { display: none; }
+
 /* Sharp Shiny Orbiting Molten-Gold Rim Button (No Blurred Shadow) */
 .btn-gold {
   display: inline-flex;
@@ -3093,35 +3095,48 @@ footer {
   .hero-grid {
     display: block;
     position: relative;
-    padding: 24px 20px 34px;
-    min-height: 410px;
+    padding: 22px 20px 30px;
+    min-height: 435px;
   }
   .hero-content {
     position: relative;
     z-index: 4;
-    padding: 4px 0 10px;
+    padding: 4px 0 8px;
   }
   .hero-title {
     font-size: clamp(2.05rem, 8.6vw, 2.85rem);
     line-height: 1.07;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
   .hero-actions {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
-    max-width: 56%;
+    gap: 10px;
+    max-width: 55%;
+  }
+  .hero-portfolio-mobile {
+    display: inline-flex;
   }
   .hero-actions .btn-hero-glow {
     padding: 0;
+    width: 100%;
+    max-width: 190px;
   }
   .hero-actions .btn-hero-inner {
-    padding: 13px 20px;
-    font-size: 0.88rem;
+    width: 100%;
+    justify-content: space-between;
+    padding: 12px 18px;
+    font-size: 0.86rem;
+  }
+  .hero-actions a.btn-hero-glow .btn-hero-inner {
+    background: rgba(16, 18, 22, 0.92);
+    color: var(--gold-bright);
+    border: 1px solid rgba(232, 168, 73, 0.45);
   }
   .availability-pill {
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     gap: 7px;
+    margin-top: 2px;
   }
   .hero-portrait-stage {
     position: absolute;
@@ -3134,7 +3149,7 @@ footer {
     pointer-events: none;
   }
   .hero-portrait-img {
-    max-height: 295px;
+    max-height: 315px;
     transform: scaleX(-1);
   }
   .portrait-halo { width: 210px; height: 230px; }

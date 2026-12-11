@@ -6,6 +6,37 @@
 (() => {
   'use strict';
 
+  const isEs = (document.documentElement.lang || '').toLowerCase().startsWith('es');
+  const T = isEs ? {
+    copied: 'Copiado',
+    reqErr: 'Completa tu nombre, correo electrónico y negocio o taller.',
+    sending: 'Enviando...',
+    delivering: 'Enviando tu consulta...',
+    sent: '¡Consulta enviada! Recibida en contact@gullraiz.com.',
+    sentBackup: '¡Consulta enviada por canal de respaldo a contact@gullraiz.com!',
+    openingMail: 'Abriendo tu aplicación de correo...',
+    pagesScroll: (n) => `${n} Páginas · Desliza para ver`,
+    pageOf: (i, n) => `Página ${i} / ${n}`,
+    portBadge: 'PORTAFOLIO DE 27 PÁGINAS',
+    portTitle: 'Gullraiz Khan — Portafolio de Letreros y Gráficos',
+    resBadge: 'CURRÍCULUM',
+    resTitle: 'Gullraiz Khan — Currículum de Diseñador de Letreros'
+  } : {
+    copied: 'Copied',
+    reqErr: 'Please fill in Name, Work Email, and Company.',
+    sending: 'Sending...',
+    delivering: 'Delivering your inquiry...',
+    sent: 'Inquiry sent! Delivered to contact@gullraiz.com.',
+    sentBackup: 'Inquiry sent via backup relay to contact@gullraiz.com.',
+    openingMail: 'Opening your email app...',
+    pagesScroll: (n) => `${n} Pages · Scroll to Browse`,
+    pageOf: (i, n) => `Page ${i} / ${n}`,
+    portBadge: '27-PAGE PORTFOLIO',
+    portTitle: 'Gullraiz Khan - Signage & Graphics Portfolio',
+    resBadge: 'DARK-EDITION CV',
+    resTitle: 'Gullraiz Khan - Sign Graphic Designer Resume'
+  };
+
   // 1. Mobile Navigation Drawer
   const menuToggle = document.getElementById('menuToggle');
   const primaryNav = document.getElementById('primaryNav');
@@ -30,7 +61,7 @@
       try {
         await navigator.clipboard.writeText(email);
         const orig = copyEmailBtn.textContent;
-        copyEmailBtn.textContent = 'Copied';
+        copyEmailBtn.textContent = T.copied;
         setTimeout(() => { copyEmailBtn.textContent = orig; }, 2000);
       } catch (_) {
         window.location.href = `mailto:${email}`;
@@ -58,7 +89,7 @@
       const pageSubject = (fd.get('page_subject') || '').toString().trim();
 
       if (!name || !email || !company) {
-        if (formFeedback) formFeedback.textContent = 'Please fill in Name, Work Email, and Company.';
+        if (formFeedback) formFeedback.textContent = T.reqErr;
         return;
       }
 
@@ -74,8 +105,8 @@
       const origLabel = btnSpan ? btnSpan.textContent : 'Send Inquiry';
 
       if (submitBtn) submitBtn.disabled = true;
-      if (btnSpan) btnSpan.textContent = 'Sending...';
-      if (formFeedback) formFeedback.textContent = 'Delivering your inquiry...';
+      if (btnSpan) btnSpan.textContent = T.sending;
+      if (formFeedback) formFeedback.textContent = T.delivering;
 
       const sendClientBackup = async () => {
         const r = await fetch('https://formsubmit.co/ajax/contact@gullraiz.com', {
@@ -104,20 +135,20 @@
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok) {
-          if (formFeedback) formFeedback.textContent = 'Inquiry sent! Delivered to contact@gullraiz.com.';
+          if (formFeedback) formFeedback.textContent = T.sent;
           contactForm.reset();
         } else {
           await sendClientBackup();
-          if (formFeedback) formFeedback.textContent = 'Inquiry sent via backup relay to contact@gullraiz.com.';
+          if (formFeedback) formFeedback.textContent = T.sentBackup;
           contactForm.reset();
         }
       } catch (_) {
         try {
           await sendClientBackup();
-          if (formFeedback) formFeedback.textContent = 'Inquiry sent via backup relay to contact@gullraiz.com.';
+          if (formFeedback) formFeedback.textContent = T.sentBackup;
           contactForm.reset();
         } catch (_2) {
-          if (formFeedback) formFeedback.textContent = 'Opening your email app...';
+          if (formFeedback) formFeedback.textContent = T.openingMail;
           const subj = encodeURIComponent(`[gullraiz.com] ${pageSubject || 'Inquiry'} - ${name} (${company})`);
           const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nCompany: ${company}\n${fullMessage}`);
           window.location.href = `mailto:contact@gullraiz.com?subject=${subj}&body=${body}`;
@@ -184,8 +215,8 @@
   const pdfScrollBody = document.getElementById('pdfScrollBody');
 
   const PDF_DOCS = {
-    portfolio: { badge: '27-PAGE PORTFOLIO', title: 'Gullraiz Khan - Signage & Graphics Portfolio', folder: '/assets/pdf-preview/portfolio', pages: 27 },
-    resume: { badge: 'DARK-EDITION CV', title: 'Gullraiz Khan - Sign Graphic Designer Resume', folder: '/assets/pdf-preview/resume', pages: 2 }
+    portfolio: { badge: T.portBadge, title: T.portTitle, folder: '/assets/pdf-preview/portfolio', pages: 27 },
+    resume: { badge: T.resBadge, title: T.resTitle, folder: '/assets/pdf-preview/resume', pages: 2 }
   };
 
   let activePdfKey = null;
@@ -198,7 +229,7 @@
     }
     pdfModalBadge.textContent = doc.badge;
     pdfModalTitle.textContent = doc.title;
-    pdfPageCounter.textContent = `${doc.pages} Pages · Scroll to Browse`;
+    pdfPageCounter.textContent = T.pagesScroll(doc.pages);
 
     if (activePdfKey !== key) {
       activePdfKey = key;
@@ -209,13 +240,13 @@
         card.className = 'pdf-page-card';
         const img = document.createElement('img');
         img.src = `${doc.folder}/page-${n}.webp`;
-        img.alt = `${doc.title} Page ${i}`;
+        img.alt = `${doc.title} ${i}`;
         img.decoding = 'async';
         img.loading = i <= 2 ? 'eager' : 'lazy';
         img.addEventListener('contextmenu', (ev) => ev.preventDefault());
         const badge = document.createElement('span');
         badge.className = 'pdf-page-num';
-        badge.textContent = `Page ${i} / ${doc.pages}`;
+        badge.textContent = T.pageOf(i, doc.pages);
         card.appendChild(img);
         card.appendChild(badge);
         frag.appendChild(card);

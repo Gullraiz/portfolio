@@ -209,18 +209,6 @@
     });
   }
 
-  const portfolioPdfBtn = document.getElementById('portfolioPdfBtn');
-  if (portfolioPdfBtn) {
-    portfolioPdfBtn.addEventListener('click', (e) => {
-      if (portfolioPdfBtn.getAttribute('data-portfolio-ready') === 'pending') {
-        e.preventDefault();
-        if (formFeedback) {
-          formFeedback.textContent = 'Dark-Edition 27-Page Portfolio PDF will be linked once the Work Showcase section is finalized.';
-        }
-      }
-    });
-  }
-
   const usClockEl = document.getElementById('usClock');
   const pkClockEl = document.getElementById('pkClock');
   function updateClocks() {
@@ -973,6 +961,106 @@
   if (dockBottomBtn) {
     dockBottomBtn.addEventListener('click', () => {
       window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    });
+  }
+
+  /* ==========================================================================
+     12. LAZY ON-CLICK LIVE SCROLLABLE PDF PREVIEW MODAL (ZERO INITIAL LOAD)
+     ========================================================================== */
+  const pdfModal = document.getElementById('pdfPreviewModal');
+  const pdfModalBadge = document.getElementById('pdfModalBadge');
+  const pdfModalTitle = document.getElementById('pdfModalTitle');
+  const pdfPageCounter = document.getElementById('pdfPageCounter');
+  const pdfScrollBody = document.getElementById('pdfScrollBody');
+
+  const PDF_DOCS = {
+    portfolio: {
+      badge: '27-PAGE PORTFOLIO',
+      title: 'Gullraiz Khan — Signage & Graphics Portfolio',
+      folder: 'assets/pdf-preview/portfolio',
+      pages: 27
+    },
+    resume: {
+      badge: 'DARK-EDITION CV',
+      title: 'Gullraiz Khan — Sign Graphic Designer Resume',
+      folder: 'assets/pdf-preview/resume',
+      pages: 2
+    }
+  };
+
+  let activePdfKey = null;
+
+  function openPdfModal(key) {
+    const doc = PDF_DOCS[key];
+    if (!doc || !pdfModal || !pdfScrollBody) return;
+
+    // Close mobile nav if open
+    const primaryNav = document.getElementById('primaryNav');
+    const menuToggle = document.getElementById('menuToggle');
+    if (primaryNav && primaryNav.classList.contains('is-open')) {
+      primaryNav.classList.remove('is-open');
+      if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    pdfModalBadge.textContent = doc.badge;
+    pdfModalTitle.textContent = doc.title;
+    pdfPageCounter.textContent = `${doc.pages} Pages · Scroll to Browse`;
+
+    // Inject pages ONLY on click (0 bytes loaded during initial page load)
+    if (activePdfKey !== key) {
+      activePdfKey = key;
+      const frag = document.createDocumentFragment();
+      for (let i = 1; i <= doc.pages; i++) {
+        const numStr = String(i).padStart(2, '0');
+        const card = document.createElement('div');
+        card.className = 'pdf-page-card';
+        const img = document.createElement('img');
+        img.src = `${doc.folder}/page-${numStr}.webp`;
+        img.alt = `${doc.title} — Page ${i}`;
+        img.decoding = 'async';
+        img.loading = i <= 2 ? 'eager' : 'lazy';
+        img.addEventListener('contextmenu', (e) => e.preventDefault());
+
+        const badge = document.createElement('span');
+        badge.className = 'pdf-page-num';
+        badge.textContent = `Page ${i} / ${doc.pages}`;
+
+        card.appendChild(img);
+        card.appendChild(badge);
+        frag.appendChild(card);
+      }
+      pdfScrollBody.innerHTML = '';
+      pdfScrollBody.appendChild(frag);
+    }
+
+    pdfScrollBody.scrollTop = 0;
+    pdfModal.classList.add('is-open');
+    pdfModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePdfModal() {
+    if (!pdfModal || !pdfModal.classList.contains('is-open')) return;
+    pdfModal.classList.remove('is-open');
+    pdfModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-open-pdf]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openPdfModal(btn.getAttribute('data-open-pdf'));
+    });
+  });
+
+  if (pdfModal) {
+    pdfModal.querySelectorAll('[data-close-pdf]').forEach((el) => {
+      el.addEventListener('click', closePdfModal);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && pdfModal.classList.contains('is-open')) {
+        closePdfModal();
+      }
     });
   }
 })();

@@ -79,20 +79,20 @@
           <a href="#experience" class="nav-link" data-nav-link><span class="nav-link-rim" aria-hidden="true"></span><span class="nav-link-txt">Experience</span></a>
           <a href="#contact" class="nav-link" data-nav-link><span class="nav-link-rim" aria-hidden="true"></span><span class="nav-link-txt">Contact</span></a>
         </div>
-        <a href="https://drive.google.com/uc?export=download&amp;id=YOUR_GOOGLE_DRIVE_FILE_ID" class="nav-cta-mobile" data-portfolio-download>Download Portfolio &darr;</a>
+        <button type="button" class="nav-cta-mobile" data-open-pdf="portfolio">My Portfolio &nearr;</button>
       </nav>
 
       <div class="nav-actions">
-        <a href="https://drive.google.com/uc?export=download&amp;id=YOUR_GOOGLE_DRIVE_FILE_ID" class="nav-cta-btn" id="navPortfolioBtn" data-magnetic data-portfolio-download>
+        <button type="button" class="nav-cta-btn" id="navPortfolioBtn" data-magnetic data-open-pdf="portfolio">
           <span class="nav-cta-rim" aria-hidden="true"></span>
           <span class="nav-cta-surface">
             <span class="nav-cta-glow-dot" aria-hidden="true"></span>
-            <span>Download Portfolio</span>
+            <span>My Portfolio</span>
             <svg class="nav-cta-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M8 2.5v8M8 10.5L4.8 7.3M8 10.5l3.2-3.2M3 13.5h10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </span>
-        </a>
+        </button>
 
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="primaryNav">
           <span></span>
@@ -1018,26 +1018,25 @@
               </div>
             </div>
 
-            <!-- Dark-Theme PDF Downloads + Status -->
+            <!-- Live Scrollable PDF Previews + Status (Zero Download) -->
             <div class="downloads-box">
-              <span class="channel-label">DARK-EDITION DOCUMENTS</span>
+              <span class="channel-label">LIVE DOCUMENT PREVIEWS</span>
               <div class="download-buttons">
-                <a href="assets/Gullraiz-Khan-Resume-Dark.pdf" download="Gullraiz-Khan-Sign-Designer-Resume.pdf" class="btn-outline-gold" data-cursor="PDF">
+                <button type="button" class="btn-outline-gold" data-open-pdf="resume" data-cursor="VIEW">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                    <polyline points="7 10 12 15 17 10"/>
-                    <line x1="12" y1="15" x2="12" y2="3"/>
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
                   </svg>
-                  <span>Resume (PDF)</span>
-                </a>
+                  <span>My Resume (CV)</span>
+                </button>
 
-                <a href="#contact" id="portfolioPdfBtn" data-portfolio-ready="pending" class="btn-outline-gold" data-cursor="PDF">
+                <button type="button" class="btn-outline-gold" data-open-pdf="portfolio" data-cursor="VIEW">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                     <polyline points="14 2 14 8 20 8"/>
                   </svg>
-                  <span>Portfolio (PDF)</span>
-                </a>
+                  <span>My Portfolio</span>
+                </button>
               </div>
 
               <div class="availability-pill console-status">
@@ -1047,17 +1046,17 @@
             </div>
           </div>
 
-          <!-- Right Column: Spacious, Brand-Colored Inquiry Form (No Scope Clutter) -->
+          <!-- Right Column: Spacious, Brand-Colored Inquiry Form -->
           <form class="contact-form" id="contactForm">
             <div class="form-row-2">
               <div class="form-group">
-                <label for="senderName" class="form-label">YOUR NAME</label>
+                <label for="senderName" class="form-label">YOUR NAME <span class="req-star" aria-hidden="true">*</span></label>
                 <div class="input-shell">
                   <input type="text" id="senderName" name="name" required placeholder="John Miller" class="form-input" />
                 </div>
               </div>
               <div class="form-group">
-                <label for="senderEmail" class="form-label">WORK EMAIL</label>
+                <label for="senderEmail" class="form-label">WORK EMAIL <span class="req-star" aria-hidden="true">*</span></label>
                 <div class="input-shell">
                   <input type="email" id="senderEmail" name="email" required placeholder="john@ussignshop.com" class="form-input" />
                 </div>
@@ -1065,9 +1064,9 @@
             </div>
 
             <div class="form-group">
-              <label for="senderCompany" class="form-label">SIGN SHOP / COMPANY</label>
+              <label for="senderCompany" class="form-label">SIGN SHOP / COMPANY <span class="req-star" aria-hidden="true">*</span></label>
               <div class="input-shell">
-                <input type="text" id="senderCompany" name="company" placeholder="Apex Commercial Signs, TX" class="form-input" />
+                <input type="text" id="senderCompany" name="company" required placeholder="Apex Commercial Signs, TX" class="form-input" />
               </div>
             </div>
 
@@ -1188,9 +1187,32 @@
     </div>
   </div>
 
-  <!-- ================= STICKY FLOATING DOCK (CONTACT + TOP / BOTTOM) ================= -->
-  <div class="floating-dock" id="floatingDock" aria-label="Quick navigation and contact">
-    <a href="#contact" class="dock-contact-btn" aria-label="Contact Me">
+  <!-- ================= LIVE SCROLLABLE PDF PREVIEW MODAL (ZERO DOWNLOAD) ================= -->
+  <div class="pdf-modal" id="pdfPreviewModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle" aria-hidden="true">
+    <div class="pdf-modal-backdrop" data-close-pdf></div>
+    <div class="pdf-modal-shell">
+      <div class="pdf-modal-header">
+        <div class="pdf-modal-heading">
+          <span class="mono-tag gold-tag" id="pdfModalBadge">LIVE PREVIEW</span>
+          <h3 id="pdfModalTitle" class="pdf-modal-title">Signage &amp; Graphics Portfolio</h3>
+        </div>
+        <div class="pdf-modal-controls">
+          <span class="pdf-page-counter" id="pdfPageCounter">27 Pages &middot; Scroll to Browse</span>
+          <button type="button" class="modal-icon-btn modal-close-btn" data-close-pdf aria-label="Close document preview">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="pdf-scroll-body" id="pdfScrollBody" tabindex="0">
+        <!-- Lazy-injected ONLY when user clicks My Portfolio or My Resume -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STICKY FLOATING DOCK (WHATSAPP CONTACT + TOP / BOTTOM) ================= -->
+  <div class="floating-dock" id="floatingDock" aria-label="Quick navigation and WhatsApp contact">
+    <a href="https://wa.me/923120176766?text=Hi%20Gullraiz%2C%20I%20visited%20gullraiz.com%20and%20would%20like%20to%20discuss%20a%20signage%20or%20design%20project." target="_blank" rel="noopener noreferrer" class="dock-contact-btn" aria-label="Contact Me on WhatsApp">
       <span class="dock-dot" aria-hidden="true"></span>
       <span>Contact Me</span>
     </a>

@@ -280,4 +280,66 @@
       if (e.key === 'Escape' && pdfModal.classList.contains('is-open')) closePdfModal();
     });
   }
+
+  // 8. Passive Anti-Spam WhatsApp Click Telemetry (Zero SEO / Load Impact)
+  (function initWhatsAppClickAlert() {
+    const COOLDOWN_MS = 3 * 60 * 1000;
+    const STORAGE_KEY = 'gr_wa_ping_ts';
+    const pageLoadedAt = Date.now();
+
+    function getButtonLocation(el) {
+      if (el.closest('.floating-dock')) return 'floating-dock';
+      if (el.closest('#contact')) return 'contact-section';
+      if (el.closest('header, nav')) return 'navbar';
+      return 'page-body';
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e || !e.isTrusted) return;
+      const link = e.target && e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null;
+      if (!link) return;
+
+      const dwellMs = Date.now() - pageLoadedAt;
+
+      try {
+        const last = parseInt(sessionStorage.getItem(STORAGE_KEY) || '0', 10);
+        if (last && Date.now() - last < COOLDOWN_MS) return;
+        sessionStorage.setItem(STORAGE_KEY, String(Date.now()));
+      } catch (_) {}
+
+      const tz = (() => {
+        try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) { return ''; }
+      })();
+
+      const payload = {
+        page_url: window.location.href,
+        page_path: window.location.pathname,
+        page_title: document.title,
+        referrer: document.referrer || '(Direct / Bookmarked)',
+        button_label: (link.textContent || 'WhatsApp').replace(/\s+/g, ' ').trim().slice(0, 60),
+        button_location: getButtonLocation(link),
+        dwell_ms: dwellMs,
+        visitor_tz: tz,
+        visitor_local_time: new Date().toString().slice(0, 48),
+        screen: `${window.screen ? window.screen.width : 0}x${window.screen ? window.screen.height : 0}`,
+        viewport: `${window.innerWidth}x${window.innerHeight}`,
+        language: navigator.language || '',
+        languages: Array.isArray(navigator.languages) ? navigator.languages.slice(0, 3).join(', ') : '',
+        platform: (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '',
+        touch: navigator.maxTouchPoints > 0 ? 'Yes' : 'No'
+      };
+
+      const body = JSON.stringify(payload);
+      if (navigator.sendBeacon) {
+        const blob = new Blob([body], { type: 'application/json' });
+        if (navigator.sendBeacon('/api/whatsapp-click', blob)) return;
+      }
+      fetch('/api/whatsapp-click', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+        keepalive: true
+      }).catch(() => {});
+    }, { passive: true });
+  })();
 })();
